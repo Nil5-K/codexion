@@ -16,5 +16,5 @@ jobs:
 
       - name: Norminette
         uses: 42School/norminette@master
-        # with:
-        #   args: '-RCheckForbiddenSourceHeader'
+        with:
+          args: '-RCheckForbiddenSourceHeader'
