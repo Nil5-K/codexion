@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/11 22:06:56 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/12 01:23:18 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,21 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
+#include <pthread.h>
 
 typedef enum e_scheduler
 {
 	FIFO,
 	EDF
 }	t_scheduler;
+
+typedef enum e_state
+{
+	COMPILING,
+	DEBUGGING,
+	REFACTORING,
+	BURNED_OUT
+}	t_state;
 
 typedef struct s_params
 {
@@ -33,8 +42,42 @@ typedef struct s_params
 	t_scheduler	scheduler;
 }	t_params;
 
+typedef struct s_dongle
+{
+	int				id;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+	int				is_available;
+	long			last_release_time;
+}	t_dongle;
+
+typedef struct s_coder
+{
+	int			id;
+	pthread_t	thread;
+	t_dongle	*left;
+	t_dongle	*right;
+	int			current_compile_count;
+	long		last_compile_start;
+	t_state		state;
+}	t_coder;
+
+typedef struct s_simulation
+{
+	t_params		params;
+	t_coder			*coders;
+	t_dongle		*dongles;
+	pthread_mutex_t	log_mutex;
+	int				is_running;
+	pthread_t		monitor_thread;
+}	t_simulation;
+
 //Parser
-int		parse(int argc, char **argv, t_params *params);
+int				parse(int argc, char **argv, t_params *params);
 
 // FIXME: Bullshii
-void	print_args(t_params *params);
+void			print_args(t_params *params);
+
+// Simulation
+t_simulation	*init_sim(t_params *params);
+void			free_sim(t_simulation *sim);
