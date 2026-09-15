@@ -6,7 +6,7 @@
 #    By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/11 18:14:47 by nkerstin          #+#    #+#              #
-#    Updated: 2026/09/12 01:29:24 by nkerstin         ###   ########.fr        #
+#    Updated: 2026/09/13 16:03:39 by nkerstin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,8 +16,12 @@ CFLAGS = -Wall -Wextra -Werror
 NAME = codexion
 
 SRCS =  coders/main.c \
+	coders/coder.c \
+	coders/dongle.c \
+	coders/simulation.c \
 	coders/parser.c	\
-	coders/print_benchmark.c
+	coders/print_benchmark.c \
+	coders/logger.c
 
 OBJS = $(SRCS:.c=.o)
 
