@@ -6,13 +6,12 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:03:54 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/12 04:00:36 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:53:52 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-//TODO: Better and more precise error messages
 static int	parse_int(const char *nb, int *out, const char *name)
 {
 	long	value;

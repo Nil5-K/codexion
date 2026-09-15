@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/13 18:03:47 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:52:41 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,6 @@ long long		get_current_time_ms(void);
 void			log_has_message(t_coder *coder);
 void			log_is_message(t_coder *coder);
 void			log_burned_out_message(t_coder *coder);
-
 
 //Tests (no dongle)
 void			run_one_coder_test(t_simulation *sim);

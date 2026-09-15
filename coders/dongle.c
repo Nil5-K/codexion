@@ -6,9 +6,8 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 16:25:59 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/13 11:17:58 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:52:50 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-

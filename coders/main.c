@@ -6,13 +6,11 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:43 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/13 18:04:41 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:54:14 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-
-
 
 int	main(int argc, char **argv)
 {
@@ -26,6 +24,7 @@ int	main(int argc, char **argv)
 	if (sim)
 	{
 		run_n_coders_test(sim);
+		free_sim(sim);
 	}
 	return (0);
 }

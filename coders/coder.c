@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/12 00:02:30 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/13 18:06:25 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/15 17:52:21 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,12 @@ void	*cycle(void *data)
 	coder->state = COMPILING;
 	log_is_message(coder);
 	usleep((long) coder->sim->params.time_to_compile * 1000);
-
 	coder->state = DEBUGGING;
 	log_is_message(coder);
 	usleep((long) coder->sim->params.time_to_debug * 1000);
-
 	coder->state = REFACTORING;
 	log_is_message(coder);
 	usleep((long) coder->sim->params.time_to_refactor * 1000);
-
 	return (NULL);
 }
 
