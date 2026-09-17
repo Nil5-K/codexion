@@ -6,12 +6,12 @@
 #    By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/11 18:14:47 by nkerstin          #+#    #+#              #
-#    Updated: 2026/09/13 16:03:39 by nkerstin         ###   ########.fr        #
+#    Updated: 2026/09/17 16:05:35 by nkerstin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS = -Wall -Wextra -Werror -pthread
 
 NAME = codexion
 
@@ -21,7 +21,8 @@ SRCS =  coders/main.c \
 	coders/simulation.c \
 	coders/parser.c	\
 	coders/print_benchmark.c \
-	coders/logger.c
+	coders/logger.c \
+	coders/tests_nodongle.c
 
 OBJS = $(SRCS:.c=.o)
 

@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/15 17:52:41 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/17 15:49:25 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ typedef struct s_params
 	t_scheduler	scheduler;
 }	t_params;
 
+typedef struct s_simulation	t_simulation;
+
 typedef struct s_dongle
 {
 	int				id;
@@ -52,8 +54,6 @@ typedef struct s_dongle
 	int				is_available;
 	long			last_release_time;
 }	t_dongle;
-
-typedef struct s_simulation	t_simulation;
 
 typedef struct s_coder
 {
@@ -78,7 +78,7 @@ struct s_simulation
 	int				is_running;
 };
 
-//Parser
+// Parser
 int				parse(int argc, char **argv, t_params *params);
 
 // FIXME: Bullshii
@@ -96,6 +96,14 @@ void			log_has_message(t_coder *coder);
 void			log_is_message(t_coder *coder);
 void			log_burned_out_message(t_coder *coder);
 
-//Tests (no dongle)
+// Coder
+void			run_coders(t_simulation *sim);
+
+// Dongle
+void			init_dongles(t_simulation *sim);
+void			destroy_dongles(t_simulation *sim);
+void			acquire_dongles(t_coder *coder);
+
+// Tests (no dongle)
 void			run_one_coder_test(t_simulation *sim);
 void			run_n_coders_test(t_simulation *sim);

@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 11:26:20 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/14 21:11:09 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/17 14:53:38 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ t_simulation	*init_sim(t_params *params)
 		free_sim(sim);
 		return (NULL);
 	}
+	init_dongles(sim);
 	return (sim);
 }
 
@@ -37,9 +38,14 @@ void	free_sim(t_simulation *sim)
 	if (sim)
 	{
 		if (sim->coders)
+		{
 			free(sim->coders);
+		}
 		if (sim->dongles)
+		{
+			destroy_dongles(sim);
 			free(sim->dongles);
+		}
 		pthread_mutex_destroy(&sim->log_mutex);
 		free(sim);
 	}
