@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/17 15:49:25 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/09/17 19:41:49 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ typedef struct s_coder
 	t_dongle		*left;
 	t_dongle		*right;
 	int				current_compile_count;
-	long			last_compile_start;
+	long long		last_compile_start;
 	t_state			state;
 	t_simulation	*sim;
 }	t_coder;
@@ -103,6 +103,9 @@ void			run_coders(t_simulation *sim);
 void			init_dongles(t_simulation *sim);
 void			destroy_dongles(t_simulation *sim);
 void			acquire_dongles(t_coder *coder);
+
+// Monitor
+void			*monitor_cycle(void *data);
 
 // Tests (no dongle)
 void			run_one_coder_test(t_simulation *sim);

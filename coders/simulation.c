@@ -22,6 +22,7 @@ t_simulation	*init_sim(t_params *params)
 	pthread_mutex_init(&sim->log_mutex, NULL);
 	sim->params = *params;
 	sim->start_time = get_current_time_ms();
+	sim->is_running = 1;
 	sim->coders = malloc(sizeof(t_coder) * params->number_of_coders);
 	sim->dongles = malloc(sizeof(t_dongle) * params->number_of_coders);
 	if (!sim->coders || !sim->dongles)
