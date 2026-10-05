@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 18:03:54 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/09/15 17:53:52 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/10/01 14:37:50 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ static int	parse_int(const char *nb, int *out, const char *name)
 					"[ERROR] %s: value exceeds INT_MAX\n", name), 1);
 		i++;
 	}
+	if (value == 0 && strcmp(name, "dongle_cooldown") == 0)
+		return (*out = (int)value, 0);
 	if (value == 0)
 		return (fprintf(stderr,
 				"[ERROR] %s: must be a positive integer\n", name), 1);
