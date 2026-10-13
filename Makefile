@@ -1,12 +1,12 @@
 # **************************************************************************** #
 #                                                                              #
 #                                                         :::      ::::::::    #
-#    MAKEFILE                                           :+:      :+:    :+:    #
+#    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
 #    By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/11 18:14:47 by nkerstin          #+#    #+#              #
-#    Updated: 2026/09/17 19:16:20 by nkerstin         ###   ########.fr        #
+#    Updated: 2026/10/13 17:22:17 by nkerstin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,15 +18,8 @@ NAME = codexion
 SRC_DIR = coders
 OBJ_DIR = obj
 
-SRCS =  coders/main.c \
-	coders/coder.c \
-	coders/dongle.c \
-	coders/simulation.c \
-	coders/parser.c	\
-	coders/print_benchmark.c \
-	coders/logger.c \
-	coders/tests_nodongle.c \
-	coders/monitor.c
+SRCS =  coders/parser.c	\
+		coders/main.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
 

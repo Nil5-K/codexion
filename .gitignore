@@ -36,6 +36,7 @@
 *.x86_64
 *.hex
 codexion
+obj/
 
 # Debug files
 *.dSYM/
