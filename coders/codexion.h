@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/10/13 17:19:21 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/09 23:53:25 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,3 +43,9 @@ typedef struct s_params
 	int			dongle_cooldown;
 	t_scheduler	scheduler;
 }	t_params;
+
+typedef struct s_simulation
+{
+	long long	start_time;
+	int			stopped;
+}	t_simulation;
