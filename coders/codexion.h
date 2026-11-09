@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/09 23:53:25 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/10 00:23:37 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,11 @@
 #include <pthread.h>
 #include <unistd.h>
 #include <sys/time.h>
+
+#define LOG_HAS "has taken a dongle"
+#define LOG_COMPILING "is compiling"
+#define LOG_DEBUGGING "is debugging"
+#define LOG_REFACTORING "is refactoring"
 
 typedef enum e_scheduler
 {
@@ -46,6 +51,23 @@ typedef struct s_params
 
 typedef struct s_simulation
 {
-	long long	start_time;
-	int			stopped;
+	long long		start_time;
+	int				stopped;
+	pthread_mutex_t	*log_mutex;
 }	t_simulation;
+
+typedef struct s_coder
+{
+	int				id;
+	t_simulation	*sim;
+}	t_coder;
+
+// time
+long long	get_time_ms(void);
+long long	elapsed_time(t_simulation *sim);
+int			sleep_ms(t_simulation *sim, long long ms);
+
+// logger
+void		log_state(t_coder *coder, const char *msg);
+void		log_burnout_msg(t_coder *coder);
+int			is_stopped(t_simulation *sim);

@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 22:31:15 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/09 23:52:01 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/10 00:23:50 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	sleep_ms(t_simulation *sim, long long ms)
 	sleep_step = 500;
 	while (get_time_ms() < target)
 	{
-		if (sim->stopped)
+		if (is_stopped(sim))
 			return (1);
 		remaining = (target - get_time_ms()) * 1000;
 		if (remaining > sleep_step)
