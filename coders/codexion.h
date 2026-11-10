@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/10 00:23:37 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/10 09:10:11 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,18 +49,31 @@ typedef struct s_params
 	t_scheduler	scheduler;
 }	t_params;
 
-typedef struct s_simulation
-{
-	long long		start_time;
-	int				stopped;
-	pthread_mutex_t	*log_mutex;
-}	t_simulation;
+typedef struct s_simulation t_simulation;
 
 typedef struct s_coder
 {
 	int				id;
 	t_simulation	*sim;
 }	t_coder;
+
+typedef struct s_dongle
+{
+	
+}	t_dongle;
+
+typedef struct s_simulation
+{
+	long long		start_time;
+	int				stopped;
+	pthread_mutex_t	*log_mutex;
+	t_params		*params;
+	t_coder			*coders;
+	t_dongle		*dongles;
+}	t_simulation;
+
+// parser
+int			parse(int argc, char **argv, t_params *params);
 
 // time
 long long	get_time_ms(void);
@@ -71,3 +84,7 @@ int			sleep_ms(t_simulation *sim, long long ms);
 void		log_state(t_coder *coder, const char *msg);
 void		log_burnout_msg(t_coder *coder);
 int			is_stopped(t_simulation *sim);
+
+// simulation
+int			init_sim(t_simulation *sim, t_params *params);
+void		free_sim(t_simulation *sim);
