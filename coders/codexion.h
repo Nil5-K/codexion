@@ -6,22 +6,25 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/10 09:10:11 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/11 10:19:14 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <limits.h>
-#include <pthread.h>
-#include <unistd.h>
-#include <sys/time.h>
+#ifndef CODEXION_H
+# define CODEXION_H
 
-#define LOG_HAS "has taken a dongle"
-#define LOG_COMPILING "is compiling"
-#define LOG_DEBUGGING "is debugging"
-#define LOG_REFACTORING "is refactoring"
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <limits.h>
+# include <pthread.h>
+# include <unistd.h>
+# include <sys/time.h>
+
+# define LOG_HAS "has taken a dongle"
+# define LOG_COMPILING "is compiling"
+# define LOG_DEBUGGING "is debugging"
+# define LOG_REFACTORING "is refactoring"
 
 typedef enum e_scheduler
 {
@@ -49,7 +52,7 @@ typedef struct s_params
 	t_scheduler	scheduler;
 }	t_params;
 
-typedef struct s_simulation t_simulation;
+typedef struct s_simulation	t_simulation;
 
 typedef struct s_coder
 {
@@ -59,18 +62,31 @@ typedef struct s_coder
 
 typedef struct s_dongle
 {
-	
+	pthread_mutex_t	dongle_mutex;
 }	t_dongle;
 
 typedef struct s_simulation
 {
 	long long		start_time;
 	int				stopped;
-	pthread_mutex_t	*log_mutex;
+	pthread_mutex_t	log_mutex;
 	t_params		*params;
 	t_coder			*coders;
 	t_dongle		*dongles;
 }	t_simulation;
+
+typedef struct s_request
+{
+	int			coder_id;
+	long long	key;
+}	t_request;
+
+typedef struct s_heap
+{
+	t_request	*data;
+	int			size;
+	int			cap;
+}	t_heap;
 
 // parser
 int			parse(int argc, char **argv, t_params *params);
@@ -88,3 +104,16 @@ int			is_stopped(t_simulation *sim);
 // simulation
 int			init_sim(t_simulation *sim, t_params *params);
 void		free_sim(t_simulation *sim);
+
+// heap_utils
+int			heap_init(t_heap *heap, int cap);
+int			heap_less(t_request *a, t_request *b);
+void		heap_swap(t_request *a, t_request *b);
+void		heap_free(t_heap *heap);
+
+// heap
+int			heap_push(t_heap *heap, t_request req);
+t_request	*heap_peek(t_heap *heap);
+int			heap_pop(t_heap *heap);
+
+#endif

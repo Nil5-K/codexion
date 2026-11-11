@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:07:56 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/10 09:12:14 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/11 09:33:49 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	init_sim(t_simulation *sim, t_params *params)
 	sim->dongles = malloc(sizeof(t_dongle) * params->number_of_coders);
 	if (!sim->coders || !sim->dongles)
 		return (free(sim->coders), free(sim->dongles), 1);
-	if (pthread_mutex_init(sim->log_mutex, NULL))
+	if (pthread_mutex_init(&sim->log_mutex, NULL))
 		return (free(sim->coders), free(sim->dongles), 1);
 	sim->start_time = get_time_ms();
 	sim->stopped = 0;
@@ -33,5 +33,5 @@ void	free_sim(t_simulation *sim)
 		free(sim->coders);
 	if (sim->dongles)
 		free(sim->dongles);
-	pthread_mutex_destroy(sim->log_mutex);
+	pthread_mutex_destroy(&sim->log_mutex);
 }
