@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 17:22:26 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/12 22:50:55 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/12 22:53:04 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,5 @@ int	main(int argc, char **argv)
 		return (1);
 	if (init_sim(&sim, &params))
 		return (1);
+	free_sim(&sim);
 }
