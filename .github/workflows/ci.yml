@@ -1,0 +1,135 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & test (${{ matrix.cc }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with Makefile
+        run: |
+          ${{ matrix.cc }} --version | head -n 1
+          make re CC=${{ matrix.cc }}
+          test -x codexion
+
+      - name: Test cases
+        run: |
+          set +e
+          out=$(mktemp)
+          err=$(mktemp)
+          total=0
+          failed=0
+
+          # check <expected exit code> <description> <program args...>
+          # Valid input must exit 0. Invalid input must exit 1, explain itself
+          # on stderr and print nothing on stdout. A timeout (exit 124) fails.
+          check() {
+            local want=$1 desc=$2
+            shift 2
+            total=$((total + 1))
+            timeout 30 ./codexion "$@" >"$out" 2>"$err"
+            local got=$?
+            local ok=1
+            [ "$got" -eq "$want" ] || ok=0
+            if [ "$want" -ne 0 ]; then
+              [ -s "$err" ] || ok=0
+              [ -s "$out" ] && ok=0
+            fi
+            if [ "$ok" -eq 1 ]; then
+              echo "ok   - $desc"
+            else
+              echo "FAIL - $desc (exit $got, expected $want; 124 = hang)"
+              sed 's/^/         stderr: /' "$err" | head -n 5
+              failed=$((failed + 1))
+            fi
+          }
+
+          # args: coders burnout compile debug refactor compiles cooldown scheduler
+          check 0 "5 coders, fifo"                  5 800 200 200 200 3 50 fifo
+          check 0 "5 coders, edf"                   5 800 200 200 200 3 50 edf
+          check 0 "1 coder (single dongle)"         1 800 200 200 200 3 50 fifo
+          check 0 "2 coders"                        2 800 200 200 200 3 50 edf
+          check 0 "dongle_cooldown 0 is valid"      4 800 200 200 200 3 0 fifo
+          check 0 "200 coders"                      200 800 200 200 200 3 50 edf
+          check 1 "too few arguments"               5 800 200
+          check 1 "too many arguments"              5 800 200 200 200 3 50 fifo extra
+          check 1 "letters instead of number"       5 abc 200 200 200 3 50 fifo
+          check 1 "negative number"                 5 -800 200 200 200 3 50 fifo
+          check 1 "zero coders"                     0 800 200 200 200 3 50 fifo
+          check 1 "unknown scheduler"               5 800 200 200 200 3 50 lifo
+          check 1 "number above INT_MAX"            5 99999999999 200 200 200 3 50 fifo
+          check 1 "empty argument"                  5 "" 200 200 200 3 50 fifo
+
+          echo
+          echo "$((total - failed))/$total test cases passed"
+          [ "$failed" -eq 0 ]
+
+  valgrind:
+    name: Valgrind (memcheck + helgrind)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install valgrind
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y valgrind
+
+      - name: Build with debug info
+        run: make re CC=gcc CFLAGS="-Wall -Wextra -Werror -pthread -g -O0"
+
+      # Helgrind finds data races and lock-order inversions but does not
+      # report leaks, so memcheck runs as well. Any finding exits with 42.
+      - name: Memcheck (leaks) and Helgrind (races)
+        run: |
+          set +e
+          failed=0
+
+          # run_vg <label> <expected exit code> <full valgrind command...>
+          run_vg() {
+            local label=$1 want=$2
+            shift 2
+            timeout 300 "$@"
+            local got=$?
+            if [ "$got" -eq "$want" ]; then
+              echo "ok   - $label"
+            else
+              echo "FAIL - $label (exit $got, expected $want; 42 = valgrind findings, 124 = hang)"
+              failed=$((failed + 1))
+            fi
+          }
+
+          MEMCHECK="valgrind --tool=memcheck --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all --track-origins=yes --error-exitcode=42 -q"
+          HELGRIND="valgrind --tool=helgrind --track-lockorders=yes --free-is-write=yes --error-exitcode=42 -q"
+
+          cases=(
+            "1 800 200 200 200 3 50 fifo"
+            "2 800 200 200 200 3 50 edf"
+            "5 800 200 200 200 3 50 fifo"
+            "5 800 200 200 200 3 50 edf"
+            "4 800 200 200 200 3 0 fifo"
+          )
+
+          for c in "${cases[@]}"; do
+            read -ra args <<< "$c"
+            run_vg "memcheck: $c" 0 $MEMCHECK ./codexion "${args[@]}"
+            run_vg "helgrind: $c" 0 $HELGRIND ./codexion "${args[@]}"
+          done
+
+          run_vg "memcheck: rejected input does not leak" 1 $MEMCHECK ./codexion 5 800 200 200 200 3 50 lifo
+
+          echo
+          [ "$failed" -eq 0 ]
