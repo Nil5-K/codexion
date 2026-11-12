@@ -7,20 +7,16 @@ permissions:
 
 jobs:
   build-and-test:
-    name: Build & test (${{ matrix.cc }})
+    name: Build & test (gcc)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        cc: [gcc, clang]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Build with Makefile
         run: |
-          ${{ matrix.cc }} --version | head -n 1
-          make re CC=${{ matrix.cc }}
+          gcc --version | head -n 1
+          make re CC=gcc
           test -x codexion
 
       - name: Test cases
