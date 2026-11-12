@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/11 10:19:14 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/12 22:20:59 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,27 +54,6 @@ typedef struct s_params
 
 typedef struct s_simulation	t_simulation;
 
-typedef struct s_coder
-{
-	int				id;
-	t_simulation	*sim;
-}	t_coder;
-
-typedef struct s_dongle
-{
-	pthread_mutex_t	dongle_mutex;
-}	t_dongle;
-
-typedef struct s_simulation
-{
-	long long		start_time;
-	int				stopped;
-	pthread_mutex_t	log_mutex;
-	t_params		*params;
-	t_coder			*coders;
-	t_dongle		*dongles;
-}	t_simulation;
-
 typedef struct s_request
 {
 	int			coder_id;
@@ -87,6 +66,37 @@ typedef struct s_heap
 	int			size;
 	int			cap;
 }	t_heap;
+
+typedef struct s_dongle
+{
+	pthread_mutex_t	mutex;
+	long long		available_at;
+	int				in_use;
+	t_heap			heap;
+}	t_dongle;
+
+typedef struct s_coder
+{
+	int				id;
+	t_simulation	*sim;
+	t_dongle		*left;
+	t_dongle		*right;
+	long long		last_compile_start;
+	int				compiles_done;
+	pthread_mutex_t	mutex;
+}	t_coder;
+
+typedef struct s_simulation
+{
+	long long		start_time;
+	int				stopped;
+	pthread_mutex_t	log_mutex;
+	t_params		*params;
+	t_coder			*coders;
+	t_dongle		*dongles;
+	pthread_mutex_t	ticket_mutex;
+	int				ticket_counter;
+}	t_simulation;
 
 // parser
 int			parse(int argc, char **argv, t_params *params);
@@ -101,10 +111,6 @@ void		log_state(t_coder *coder, const char *msg);
 void		log_burnout_msg(t_coder *coder);
 int			is_stopped(t_simulation *sim);
 
-// simulation
-int			init_sim(t_simulation *sim, t_params *params);
-void		free_sim(t_simulation *sim);
-
 // heap_utils
 int			heap_init(t_heap *heap, int cap);
 int			heap_less(t_request *a, t_request *b);
@@ -115,5 +121,17 @@ void		heap_free(t_heap *heap);
 int			heap_push(t_heap *heap, t_request req);
 t_request	*heap_peek(t_heap *heap);
 int			heap_pop(t_heap *heap);
+
+// simulation
+int			init_sim(t_simulation *sim, t_params *params);
+void		free_sim(t_simulation *sim);
+
+// coder_utils
+void		destroy_coders(t_simulation *sim, int count);
+int			init_coders(t_simulation *sim);
+
+// dongle_utils
+void		destroy_dongles(t_simulation *sim, int count);
+int			init_dongles(t_simulation *sim);
 
 #endif

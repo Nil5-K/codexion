@@ -6,7 +6,7 @@
 #    By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/11 18:14:47 by nkerstin          #+#    #+#              #
-#    Updated: 2026/11/10 09:16:34 by nkerstin         ###   ########.fr        #
+#    Updated: 2026/11/12 22:11:59 by nkerstin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,11 +18,15 @@ NAME = codexion
 SRC_DIR = coders
 OBJ_DIR = obj
 
-SRCS =  coders/parser.c	\
-		coders/main.c	\
-		coders/logger.c	\
-		coders/simulation.c	\
-		coders/time.c
+SRCS =  coders/parser.c			\
+		coders/main.c			\
+		coders/logger.c			\
+		coders/simulation.c		\
+		coders/time.c			\
+		coders/heap.c			\
+		coders/heap_utils.c		\
+		coders/coder_utils.c	\
+		coders/dongle_utils.c
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))
 

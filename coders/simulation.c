@@ -6,11 +6,27 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:07:56 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/11 09:33:49 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/12 22:06:37 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+static int	setup_sim(t_simulation *sim)
+{
+	if (pthread_mutex_init(&sim->log_mutex, NULL))
+		return (1);
+	if (pthread_mutex_init(&sim->ticket_mutex, NULL))
+		return (pthread_mutex_destroy(&sim->log_mutex), 1);
+	if (init_dongles(sim))
+		return (pthread_mutex_destroy(&sim->ticket_mutex),
+			pthread_mutex_destroy(&sim->log_mutex), 1);
+	if (init_coders(sim))
+		return (destroy_dongles(sim, sim->params->number_of_coders),
+			pthread_mutex_destroy(&sim->ticket_mutex),
+			pthread_mutex_destroy(&sim->log_mutex), 1);
+	return (0);
+}
 
 int	init_sim(t_simulation *sim, t_params *params)
 {
@@ -18,20 +34,18 @@ int	init_sim(t_simulation *sim, t_params *params)
 	sim->params = params;
 	sim->coders = malloc(sizeof(t_coder) * params->number_of_coders);
 	sim->dongles = malloc(sizeof(t_dongle) * params->number_of_coders);
-	if (!sim->coders || !sim->dongles)
-		return (free(sim->coders), free(sim->dongles), 1);
-	if (pthread_mutex_init(&sim->log_mutex, NULL))
-		return (free(sim->coders), free(sim->dongles), 1);
 	sim->start_time = get_time_ms();
-	sim->stopped = 0;
+	if (!sim->coders || !sim->dongles || setup_sim(sim))
+		return (free(sim->coders), free(sim->dongles), 1);
 	return (0);
 }
 
 void	free_sim(t_simulation *sim)
 {
-	if (sim->coders)
-		free(sim->coders);
-	if (sim->dongles)
-		free(sim->dongles);
+	destroy_coders(sim, sim->params->number_of_coders);
+	destroy_dongles(sim, sim->params->number_of_coders);
 	pthread_mutex_destroy(&sim->log_mutex);
+	pthread_mutex_destroy(&sim->ticket_mutex);
+	free(sim->coders);
+	free(sim->dongles);
 }
