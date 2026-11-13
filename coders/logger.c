@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 00:00:13 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/11 09:33:56 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/13 11:10:39 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,11 @@ int	is_stopped(t_simulation *sim)
 	stopped = sim->stopped;
 	pthread_mutex_unlock(&sim->log_mutex);
 	return (stopped);
+}
+
+void	set_stopped(t_simulation *sim)
+{
+	pthread_mutex_lock(&sim->log_mutex);
+	sim->stopped = 1;
+	pthread_mutex_unlock(&sim->log_mutex);
 }

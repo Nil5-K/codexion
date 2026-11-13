@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/12 22:20:59 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/13 11:32:05 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,7 @@ typedef struct s_coder
 	long long		last_compile_start;
 	int				compiles_done;
 	pthread_mutex_t	mutex;
+	pthread_t		thread;
 }	t_coder;
 
 typedef struct s_simulation
@@ -96,6 +97,7 @@ typedef struct s_simulation
 	t_dongle		*dongles;
 	pthread_mutex_t	ticket_mutex;
 	int				ticket_counter;
+	pthread_t		monitor;
 }	t_simulation;
 
 // parser
@@ -110,6 +112,7 @@ int			sleep_ms(t_simulation *sim, long long ms);
 void		log_state(t_coder *coder, const char *msg);
 void		log_burnout_msg(t_coder *coder);
 int			is_stopped(t_simulation *sim);
+void		set_stopped(t_simulation *sim);
 
 // heap_utils
 int			heap_init(t_heap *heap, int cap);
@@ -125,6 +128,8 @@ int			heap_pop(t_heap *heap);
 // simulation
 int			init_sim(t_simulation *sim, t_params *params);
 void		free_sim(t_simulation *sim);
+int			start_sim(t_simulation *sim);
+void		join_sim(t_simulation *sim);
 
 // coder_utils
 void		destroy_coders(t_simulation *sim, int count);
@@ -133,5 +138,12 @@ int			init_coders(t_simulation *sim);
 // dongle_utils
 void		destroy_dongles(t_simulation *sim, int count);
 int			init_dongles(t_simulation *sim);
+
+// coder
+void		join_coders(t_simulation *sim, int count);
+void		*coder_cycle(void *arg);
+
+// monitor
+void		*monitor_cycle(void *arg);
 
 #endif

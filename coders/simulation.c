@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:07:56 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/12 22:06:37 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/13 11:41:37 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,4 +48,28 @@ void	free_sim(t_simulation *sim)
 	pthread_mutex_destroy(&sim->ticket_mutex);
 	free(sim->coders);
 	free(sim->dongles);
+}
+
+int	start_sim(t_simulation *sim)
+{
+	int	i;
+
+	i = 0;
+	while (i < sim->params->number_of_coders)
+	{
+		if (pthread_create(&sim->coders[i].thread, NULL,
+				coder_cycle, &sim->coders[i]))
+			return (set_stopped(sim), join_coders(sim, i), 1);
+		i ++;
+	}
+	if (pthread_create(&sim->monitor, NULL, monitor_cycle, sim))
+		return (set_stopped(sim),
+			join_coders(sim, sim->params->number_of_coders), 1);
+	return (0);
+}
+
+void	join_sim(t_simulation *sim)
+{
+	pthread_join(sim->monitor, NULL);
+	join_coders(sim, sim->params->number_of_coders);
 }
