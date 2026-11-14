@@ -6,7 +6,7 @@
 #    By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/09/11 18:14:47 by nkerstin          #+#    #+#              #
-#    Updated: 2026/11/13 11:36:09 by nkerstin         ###   ########.fr        #
+#    Updated: 2026/11/13 22:57:00 by nkerstin         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,7 +28,8 @@ SRCS =  coders/parser.c			\
 		coders/coder_utils.c	\
 		coders/dongle_utils.c	\
 		coders/coder.c			\
-		coders/monitor.c	
+		coders/monitor.c		\
+		coders/dongle.c
 
 
 OBJS = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRCS))

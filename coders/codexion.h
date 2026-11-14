@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/13 11:32:05 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/14 01:45:23 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,6 @@ typedef enum e_scheduler
 	FIFO,
 	EDF
 }	t_scheduler;
-
-typedef enum e_state
-{
-	COMPILING,
-	DEBUGGING,
-	REFACTORING,
-	BURNED_OUT
-}	t_state;
 
 typedef struct s_params
 {
@@ -142,6 +134,9 @@ int			init_dongles(t_simulation *sim);
 // coder
 void		join_coders(t_simulation *sim, int count);
 void		*coder_cycle(void *arg);
+
+// dongle
+int			take_dongle(t_coder *coder);
 
 // monitor
 void		*monitor_cycle(void *arg);

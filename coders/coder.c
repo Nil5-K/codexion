@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:16:13 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/13 11:41:32 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/14 01:38:13 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,23 @@ void	*coder_cycle(void *arg)
 	coder = (t_coder *) arg;
 	while (!is_stopped(coder->sim))
 	{
-		usleep(100);
+		if (take_dongle(coder))
+			break ;
+		pthread_mutex_lock(&coder->mutex);
+		coder->last_compile_start = get_time_ms();
+		pthread_mutex_unlock(&coder->mutex);
+		log_state(coder, LOG_COMPILING);
+		if (sleep_ms(coder->sim, coder->sim->params->time_to_compile))
+			return (NULL);
+		pthread_mutex_lock(&coder->mutex);
+		coder->compiles_done ++;
+		pthread_mutex_unlock(&coder->mutex);
+		log_state(coder, LOG_DEBUGGING);
+		if (sleep_ms(coder->sim, coder->sim->params->time_to_debug))
+			return (NULL);
+		log_state(coder, LOG_REFACTORING);
+		if (sleep_ms(coder->sim, coder->sim->params->time_to_refactor))
+			return (NULL);
 	}
 	return (NULL);
 }
