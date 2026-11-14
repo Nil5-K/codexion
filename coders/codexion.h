@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/14 01:45:23 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/14 19:42:04 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,6 +130,9 @@ int			init_coders(t_simulation *sim);
 // dongle_utils
 void		destroy_dongles(t_simulation *sim, int count);
 int			init_dongles(t_simulation *sim);
+void		lock_pair(t_coder *coder);
+void		unlock_pair(t_coder *coder);
+void		release_dongle(t_coder *coder);
 
 // coder
 void		join_coders(t_simulation *sim, int count);

@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 22:02:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/12 22:07:03 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/14 19:44:20 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,39 @@ int	init_dongles(t_simulation *sim)
 		i ++;
 	}
 	return (0);
+}
+
+void	lock_pair(t_coder *coder)
+{
+	if (coder->left < coder->right)
+	{
+		pthread_mutex_lock(&coder->left->mutex);
+		pthread_mutex_lock(&coder->right->mutex);
+	}
+	else
+	{
+		pthread_mutex_lock(&coder->right->mutex);
+		pthread_mutex_lock(&coder->left->mutex);
+	}
+}
+
+void	unlock_pair(t_coder *coder)
+{
+	pthread_mutex_unlock(&coder->left->mutex);
+	pthread_mutex_unlock(&coder->right->mutex);
+}
+
+void	release_dongle(t_coder *coder)
+{
+	long long	now;
+
+	now = get_time_ms();
+	pthread_mutex_lock(&coder->left->mutex);
+	coder->left->in_use = 0;
+	coder->left->available_at = now + coder->sim->params->dongle_cooldown;
+	pthread_mutex_unlock(&coder->left->mutex);
+	pthread_mutex_lock(&coder->right->mutex);
+	coder->right->in_use = 0;
+	coder->right->available_at = now + coder->sim->params->dongle_cooldown;
+	pthread_mutex_unlock(&coder->right->mutex);
 }

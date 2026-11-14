@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 11:16:13 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/14 01:38:13 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/11/14 19:49:34 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,10 +38,11 @@ void	*coder_cycle(void *arg)
 		pthread_mutex_unlock(&coder->mutex);
 		log_state(coder, LOG_COMPILING);
 		if (sleep_ms(coder->sim, coder->sim->params->time_to_compile))
-			return (NULL);
+			return (release_dongle(coder), NULL);
 		pthread_mutex_lock(&coder->mutex);
 		coder->compiles_done ++;
 		pthread_mutex_unlock(&coder->mutex);
+		release_dongle(coder);
 		log_state(coder, LOG_DEBUGGING);
 		if (sleep_ms(coder->sim, coder->sim->params->time_to_debug))
 			return (NULL);
