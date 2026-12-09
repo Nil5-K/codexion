@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 22:53:47 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/14 19:48:09 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:30:02 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,9 @@ static int	push_request(t_coder *coder)
 	t_request	request;
 
 	request.coder_id = coder->id;
-	if (coder->sim->params->scheduler == FIFO)
+	if (coder->sim->params->scheduler == FIFO && coder->compiles_done == 0)
+		request.key = first_ticket(coder);
+	else if (coder->sim->params->scheduler == FIFO)
 	{
 		pthread_mutex_lock(&coder->sim->ticket_mutex);
 		request.key = coder->sim->ticket_counter ++;

@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 10:04:47 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/11 10:19:18 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:27:10 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ int	heap_less(t_request *a, t_request *b)
 {
 	if (a->key != b->key)
 		return (a->key < b->key);
+	if (a->coder_id % 2 != b->coder_id % 2)
+		return (a->coder_id % 2);
 	return (a->coder_id < b->coder_id);
 }
 

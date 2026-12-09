@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 22:02:36 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/12 22:22:11 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:28:11 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,4 +43,14 @@ int	init_coders(t_simulation *sim)
 		i ++;
 	}
 	return (0);
+}
+
+long long	first_ticket(t_coder *coder)
+{
+	int	n;
+
+	n = coder->sim->params->number_of_coders;
+	if (coder->id % 2)
+		return ((coder->id - 1) / 2);
+	return ((n + 1) / 2 + coder->id / 2 - 1);
 }

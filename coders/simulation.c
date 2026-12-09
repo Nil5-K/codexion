@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:07:56 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/13 11:41:37 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:30:44 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ int	init_sim(t_simulation *sim, t_params *params)
 {
 	memset(sim, 0, sizeof(*sim));
 	sim->params = params;
+	sim->ticket_counter = params->number_of_coders;
 	sim->coders = malloc(sizeof(t_coder) * params->number_of_coders);
 	sim->dongles = malloc(sizeof(t_dongle) * params->number_of_coders);
 	sim->start_time = get_time_ms();

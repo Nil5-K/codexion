@@ -6,7 +6,7 @@
 /*   By: nkerstin <nkerstin@student.42heilbronn.    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/11 21:12:34 by nkerstin          #+#    #+#             */
-/*   Updated: 2026/11/14 19:42:04 by nkerstin         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:29:37 by nkerstin         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,7 @@ void		join_sim(t_simulation *sim);
 // coder_utils
 void		destroy_coders(t_simulation *sim, int count);
 int			init_coders(t_simulation *sim);
+long long	first_ticket(t_coder *coder);
 
 // dongle_utils
 void		destroy_dongles(t_simulation *sim, int count);

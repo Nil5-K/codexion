@@ -235,17 +235,6 @@ under that dongle's mutex.
 - **Communication coder -> monitor** is done only through the mutex-protected
   fields above; **monitor -> coders** only through the `stopped` flag.
 
-## Known limitations
-
-Because a coder only proceeds when it is at the head of both of its dongle
-queues, a coder that is still waiting for its second dongle also blocks later
-requests on its first dongle. With many coders starting at the same time this
-can reduce parallelism: for example `./codexion 5 800 200 200 200 5 0 fifo`
-compiles the coders one after another, and coder 1 burns out at 800 ms. Roughly,
-all coders survive when `number_of_coders * (time_to_compile + dongle_cooldown)`
-is smaller than `time_to_burnout`. This is the price of strictly following the
-scheduler per dongle, and it is what keeps the solution deadlock-free.
-
 ## Resources
 
 - `man pthread_create`, `man pthread_join`, `man pthread_mutex_lock`,
